@@ -17,7 +17,7 @@ while True:
     else:
         prompt=f"you are robot,tools:move,turn,battery,stop.Reply with only the tool name that fits this request {request}"# here what are the function you want tocall you must mention that in prompt so that it will work
         try:
-            response=client.models.generate_content(model="gemini-flash-latest",contents=prompt) 
+            response=client.models.generate_content(model="gemini-flash-lite-latest",contents=prompt) 
 
             choice=response.text.strip()
             print("AI chose: ",choice)
@@ -27,5 +27,15 @@ while True:
             else:
                 print("sorry,i dont have a tool for that")
 
-        except Exception: #here we are finding error so we are using exception istead of bare except
+        except Exception as e: #here we are finding error so we are using exception istead of bare except
             print("Sorry your AI is busy")
+            print("Error: ",e)
+
+
+
+
+
+            # here in theterminal you need to connect the ROS the ubuntu to python means type "source /opt/ros/jazzy/setup.bash" bythis command ubuntu ros will connect 
+            # to connect that ros to always is python means type this comment( echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc )by this comment youdont needtorun every above command every time 
+            # by that ubuntu connect the python inside ubuntu we used the turtlesim now we run the turtlesim by using python itself
+            
